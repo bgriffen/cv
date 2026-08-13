@@ -85,5 +85,27 @@
     "url": "https://www.biorxiv.org/content/10.1101/2025.07.31.667858v1",
     "volume": null,
     "year": "2025"
+  },
+  {
+    "arxiv": null,
+    "authors": [
+        "Reid, Janice D",
+        "Foster, Simon R",
+        "Lor, Mary",
+        "Hauser, Alexander S",
+        "Griffen, Brendan",
+        "Fitzsimmons, Rebecca L",
+        "Hudson, James E"
+    ],
+    "citations": 0,
+    "doctype": "article",
+    "doi": "10.1016/j.stem.2026.07.004",
+    "page": 1363,
+    "pub": "Cell Stem Cell",
+    "pubdate": "2026-07-28",
+    "title": "Cardiopedia-Ligand: A ligand-receptor perturbation atlas of human cardiac organoid function and transcriptional state",
+    "url": "https://www.cell.com/cell-stem-cell/fulltext/S1934-5909(26)00264-X",
+    "volume": "33",
+    "year": "2026"
   }
 ]
