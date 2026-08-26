@@ -63,32 +63,6 @@
   {
     "arxiv": null,
     "authors": [
-        "McNamara, James W",
-        "Keen, Ellen B",
-        "Sutton, Rebecca",
-        "She, Yinghan",
-        "Mehdiabadi, Neda R",
-        "Griffen, Brendan",
-        "Mills, Richard M",
-        "Hudson, James E",
-        "Titmarsh, Drew M",
-        "Porrello, Enzo R",
-        "Elliott, David A"
-    ],
-    "citations": 0,
-    "doctype": "article",
-    "doi": "10.1101/2025.07.31.667858",
-    "page": null,
-    "pub": "bioRxiv",
-    "pubdate": "2025-07-31",
-    "title": "Alpha Protein Kinase 3 Gene Therapy Restores Heart Function in Mouse and Human Models of Cardiomyopathy",
-    "url": "https://www.biorxiv.org/content/10.1101/2025.07.31.667858v1",
-    "volume": null,
-    "year": "2025"
-  },
-  {
-    "arxiv": null,
-    "authors": [
         "Reid, Janice D",
         "Foster, Simon R",
         "Lor, Mary",
@@ -106,6 +80,37 @@
     "title": "Cardiopedia-Ligand: A ligand-receptor perturbation atlas of human cardiac organoid function and transcriptional state",
     "url": "https://www.cell.com/cell-stem-cell/fulltext/S1934-5909(26)00264-X",
     "volume": "33",
+    "year": "2026"
+  },
+  {
+    "arxiv": null,
+    "authors": [
+        "McNamara, James W",
+        "Keen, Ellen B",
+        "Sutton, Rebecca",
+        "She, Yinghan",
+        "Huckstep, Hannah",
+        "Le, Lina HH",
+        "Mehdiabadi, Neda R",
+        "Venkatesh, Madhavan S",
+        "Griffen, Brendan",
+        "Mills, Richard J",
+        "Theodoris, Christina V",
+        "Hudson, James E",
+        "Titmarsh, Drew M",
+        "Humphrey, Sean J",
+        "Porrello, Enzo R",
+        "Elliott, David A"
+    ],
+    "citations": 0,
+    "doctype": "article",
+    "doi": "10.1038/s44161-026-00843-1",
+    "page": null,
+    "pub": "Nature Cardiovascular Research",
+    "pubdate": "2026-08-19",
+    "title": "Alpha protein kinase 3 gene therapy restores heart function in mouse and human models of cardiomyopathy",
+    "url": "https://www.nature.com/articles/s44161-026-00843-1",
+    "volume": null,
     "year": "2026"
   }
 ]
