@@ -79,6 +79,16 @@ def page(resume, stats):
     e = html.escape
     link = lambda url, text: f'<a href="{e(url)}">{e(text)}</a>'
     row = lambda when, body: f'<div class="row"><div class="when">{e(when)}</div><div>{body}</div></div>'
+
+    def linked(text, links):
+        """Escape text, turning each phrase in links into a link."""
+        text = e(text)
+        for phrase, url in links.items():
+            if e(phrase) not in text:
+                raise SystemExit(f"Link text not found: {phrase}")
+            text = text.replace(e(phrase), link(url, phrase), 1)
+        return text
+
     me = resume["basics"]
     contact = [link("mailto:" + me["email"], me["email"]), link(me["url"], "brendangriffen.com")]
     contact += [link(p["url"], p["network"]) for p in me["profiles"]]
@@ -90,7 +100,7 @@ def page(resume, stats):
     jobs = "".join(
         row(years(j), f"<b>{e(j['position'])}</b>, "
             + (link(j["url"], j["name"]) if j.get("url") else e(j["name"]))
-            + (f"<p>{e(j['summary'])}</p>" if j.get("summary") else "")
+            + (f"<p>{linked(j['summary'], j.get('links', {}))}</p>" if j.get("summary") else "")
             + points(j.get("highlights")))
         for j in resume["work"]
     )

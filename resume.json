@@ -94,7 +94,11 @@
       "position": "Postdoctoral Scholar, Kavli Institute",
       "startDate": "2013",
       "endDate": "2017",
-      "summary": "Studied cosmology and galaxy formation. Led the Caterpillar Project and contributed to the Illustris Project at the Center for Astrophysics at Harvard University."
+      "summary": "Studied cosmology and galaxy formation. Led the Caterpillar Project and contributed to the Illustris Project at the Center for Astrophysics at Harvard University.",
+      "links": {
+        "Caterpillar Project": "https://caterpillarproject.org/",
+        "Illustris Project": "https://www.illustris-project.org/"
+      }
     }
   ],
   "education": [
