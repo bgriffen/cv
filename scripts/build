@@ -120,7 +120,7 @@ def page(resume, stats):
 <style>{(ROOT / 'layout/cv.css').read_text()}</style></head><body>
 <header><h1>{e(me['name'])}</h1><p>{e(me['label'])}<br>Based across {e(me['location']['city'])}</p>
 <p class="contact">{' · '.join(contact)}</p></header>
-<h2>About</h2><p>{e(me['summary'])}</p>
+<h2>About</h2><p>{linked(me['summary'], me.get('links', {}))}</p>
 <h2>Expertise</h2>{skills}
 <h2>Experience</h2>{jobs}
 <h2>Education</h2>{study}{extra}
