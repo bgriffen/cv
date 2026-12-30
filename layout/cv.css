@@ -1,0 +1,32 @@
+@font-face { font-family: "CV"; src: url("fonts/SourceSansPro-Regular.otf"); }
+@font-face { font-family: "CV"; src: url("fonts/SourceSansPro-RegularIt.otf"); font-style: italic; }
+@font-face { font-family: "CV"; src: url("fonts/SourceSansPro-Semibold.otf"); font-weight: 600; }
+
+@page {
+    size: A4;
+    margin: 13mm 16mm 11mm;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body { color: #1e1e1e; font: 9.2pt/1.36 "CV", sans-serif; }
+b, h1, h2 { font-weight: 600; }
+a { color: #14658c; text-decoration: none; }
+
+header { margin-bottom: 3.5mm; text-align: center; }
+h1 { font-size: 23pt; line-height: 1.2; }
+.contact { margin-top: 1.5mm; }
+
+h2 {
+    margin: 4.2mm 0 1.9mm;
+    padding-bottom: 0.8mm;
+    border-bottom: 0.3mm solid #d6d6d6;
+    font-size: 12pt;
+    break-after: avoid;
+}
+
+ul { list-style: none; }
+li { position: relative; padding-left: 3.2mm; }
+li::before { content: "•"; position: absolute; left: 0; color: #999; }
+.row { display: grid; grid-template-columns: 30mm 1fr; column-gap: 2mm; margin-bottom: 1.6mm; break-inside: avoid; }
+.row p, .when { color: #555; }

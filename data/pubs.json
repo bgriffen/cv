@@ -211,7 +211,7 @@
     "page": 12,
     "pub": "Astronomy and Computing",
     "pubdate": "2015-11-00",
-    "title": "The illustris simulation: Public data release",
+    "title": "The Illustris simulation: Public data release",
     "url": "https://ui.adsabs.harvard.edu/abs/2015A&C....13...12N",
     "volume": "13",
     "year": "2015"
@@ -280,7 +280,7 @@
   {
     "arxiv": null,
     "authors": [
-      "David, Tamara",
+      "Davis, Tamara",
       "Griffen, Brendan"
     ],
     "citations": 1,

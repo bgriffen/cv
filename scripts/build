@@ -1,0 +1,189 @@
+#!/usr/bin/env python3
+"""Build README.md and cv.pdf from resume.json and the papers in data/.
+
+The PDF is printed by Google Chrome. Set CHROME if it isn't found.
+"""
+
+import datetime
+import html
+import json
+import os
+import re
+import shutil
+import subprocess
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+CHROMES = (
+    os.environ.get("CHROME"),
+    "google-chrome",
+    "chromium",
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+)
+
+
+def load(name):
+    return json.loads((ROOT / name).read_text())
+
+
+def years(item):
+    start, end = item["startDate"][:4], item.get("endDate", "present")[:7]
+    return start + " - " + (end if end == "present" else end[:4])
+
+
+def short_name(author):
+    last, _, first = author.partition(", ")
+    initials = [part[0] + "." for part in re.split(r"[\s-]+", first) if part]
+    return " ".join(initials[:1] + [last])
+
+
+def authors(paper):
+    """Short author list that always includes Griffen, who is marked with **."""
+    names = [short_name(a) for a in paper["authors"]]
+    me = next(i for i, a in enumerate(paper["authors"]) if a.startswith("Griffen"))
+    names[me] = "**" + names[me] + "**"
+    if len(names) <= 5:
+        return ", ".join(names)
+    if me < 4:
+        return ", ".join(names[:4]) + ", et al."
+    tail = ", et al." if me < len(names) - 1 else ""
+    return ", ".join(names[:3]) + ", ... " + names[me] + tail
+
+
+def load_papers(stats):
+    cited = {work["doi"]: work["citations"] for work in stats["works"]}
+    papers = [
+        paper
+        for name in ("data/pubs.json", "data/other_pubs.json")
+        for paper in load(name)
+        if paper["doctype"] == "article"
+    ]
+    papers.sort(key=lambda p: p["pubdate"], reverse=True)
+    result = []
+    for paper in papers:
+        place = ", ".join(str(x) for x in (paper["volume"], paper["page"]) if x)
+        count = cited.get(paper["doi"].lower(), 0)
+        result.append({
+            "authors": authors(paper),
+            "year": str(paper["year"]),
+            "title": paper["title"],
+            "url": "https://doi.org/" + paper["doi"],
+            "journal": paper["pub"] + (" " + place if place else ""),
+            "cited": f"{count:,} citation" + ("" if count == 1 else "s") if count else "",
+        })
+    return result
+
+
+def stats_line(stats):
+    day = datetime.date.fromisoformat(stats["updated"])
+    return (
+        f"{stats['papers']} papers, {stats['citations']:,} citations, "
+        f"h-index {stats['h_index']} ({stats['source']}, {day.day} {day:%B %Y})"
+    )
+
+
+def readme(resume, papers, stats):
+    me = resume["basics"]
+    links = [f"[{me['email']}](mailto:{me['email']})", f"[brendangriffen.com]({me['url']})"]
+    links += [f"[{p['network']}]({p['url']})" for p in me["profiles"]]
+    out = [
+        f"# {me['name']}", "", me["label"] + "<br>Based across " + me["location"]["city"], "", " · ".join(links), "",
+        "**[Download the PDF](https://github.com/bgriffen/cv/raw/main/cv.pdf)**", "",
+        "## About", "", me["summary"], "", "## Expertise", "",
+    ]
+    for skill in resume["skills"]:
+        out += [f"**{skill['name']}**", ""] + [f"- {k}" for k in skill["keywords"]] + [""]
+    out += ["## Experience", ""]
+    for job in resume["work"]:
+        name = f"[{job['name']}]({job['url']})" if job.get("url") else job["name"]
+        line = f"- **{job['position']}**, {name}, {years(job)}"
+        out.append(line + (f"<br>{job['summary']}" if job.get("summary") else ""))
+        out += [f"  - {h}" for h in job.get("highlights", [])]
+    out += ["", "## Education", ""]
+    for item in resume["education"]:
+        out.append(f"- **{item['studyType']}**, {item['area']}, {item['institution']}, {years(item)}")
+    out += [f"- **{item['title']}**, {item['summary']}" for item in resume["awards"]]
+    out += ["", "## Papers", "", stats_line(stats), ""]
+    for i, p in enumerate(papers, 1):
+        cited = f" ({p['cited']})" if p["cited"] else ""
+        out.append(f"{i}. {p['authors']}, {p['year']}, [{p['title']}]({p['url']}), {p['journal']}{cited}")
+    out += [
+        "", "---", "",
+        "Built by `scripts/build` from `resume.json` ([JSON Resume](https://jsonresume.org)) and the papers in `data/`. "
+        "Edit those, not this file. GitHub rebuilds the README and PDF after each change, and every Monday with new citation counts.",
+        "",
+    ]
+    return "\n".join(out)
+
+
+def page(resume, stats):
+    e = html.escape
+    link = lambda url, text: f'<a href="{e(url)}">{e(text)}</a>'
+    row = lambda when, body: f'<div class="row"><div class="when">{e(when)}</div><div>{body}</div></div>'
+    me = resume["basics"]
+    contact = [link("mailto:" + me["email"], me["email"]), link(me["url"], "brendangriffen.com")]
+    contact += [link(p["url"], p["network"]) for p in me["profiles"]]
+    points = lambda items: "<ul>" + "".join(f"<li>{e(i)}</li>" for i in items) + "</ul>" if items else ""
+    skills = "".join(
+        row(s["name"], points(s["keywords"]))
+        for s in resume["skills"]
+    )
+    jobs = "".join(
+        row(years(j), f"<b>{e(j['position'])}</b>, "
+            + (link(j["url"], j["name"]) if j.get("url") else e(j["name"]))
+            + (f"<p>{e(j['summary'])}</p>" if j.get("summary") else "")
+            + points(j.get("highlights")))
+        for j in resume["work"]
+    )
+    study = "".join(
+        row(years(s), f"<b>{e(s['studyType'])}</b>, {e(s['area'])}, {e(s['institution'])}")
+        for s in resume["education"]
+    )
+    extra = row("Accelerators", " and ".join(f"<b>{e(a['title'])}</b>" for a in resume["awards"]) + ", San Francisco")
+    scholar = next(p["url"] for p in me["profiles"] if p["network"] == "Google Scholar")
+    papers_line = (
+        f"{stats['papers']} papers in astrophysics and biotechnology, with more than "
+        f"{stats['citations'] // 100 * 100:,} citations and an h-index of {stats['h_index']}. "
+        f"The full list is on {link(scholar, 'Google Scholar')}."
+    )
+    return f"""<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8"><title>{e(me['name'])} - CV</title>
+<style>{(ROOT / 'layout/cv.css').read_text()}</style></head><body>
+<header><h1>{e(me['name'])}</h1><p>{e(me['label'])}<br>Based across {e(me['location']['city'])}</p>
+<p class="contact">{' · '.join(contact)}</p></header>
+<h2>About</h2><p>{e(me['summary'])}</p>
+<h2>Expertise</h2>{skills}
+<h2>Experience</h2>{jobs}
+<h2>Education</h2>{study}{extra}
+<h2>Papers</h2><p>{papers_line}</p>
+</body></html>"""
+
+
+def print_pdf(markup, output):
+    chrome = next((c for c in CHROMES if c and shutil.which(c)), None)
+    if not chrome:
+        raise SystemExit("Google Chrome not found. Set CHROME to its path.")
+    with tempfile.TemporaryDirectory() as tmp:
+        # Beside layout/ so the fonts load by relative path
+        source = ROOT / "layout" / ".cv.html"
+        source.write_text(markup)
+        try:
+            subprocess.run(
+                [chrome, "--headless", "--disable-gpu", "--no-sandbox", "--no-pdf-header-footer",
+                 f"--user-data-dir={tmp}", f"--print-to-pdf={output}", source.as_uri()],
+                check=True, timeout=50, stderr=subprocess.DEVNULL,
+            )
+        finally:
+            source.unlink()
+
+
+def main():
+    resume, stats = load("resume.json"), load("data/citations.json")
+    papers = load_papers(stats)
+    (ROOT / "README.md").write_text(readme(resume, papers, stats))
+    print_pdf(page(resume, stats), ROOT / "cv.pdf")
+
+
+if __name__ == "__main__":
+    main()

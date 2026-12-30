@@ -1,0 +1,126 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
+  "basics": {
+    "name": "Brendan Griffen",
+    "label": "GM of AI & Engineering (Practice Management), Magentus. CTO and co-founder, Dynomics Inc.",
+    "email": "contact@grifflabs.dev",
+    "url": "https://www.brendangriffen.com",
+    "summary": "I lead AI and engineering for Practice Management at Magentus, and I'm CTO and co-founder of Dynomics, which is working to reverse heart failure. Through Griff Labs, I also help companies of all scales realise their ambitions in industrial biotech, synthetic biology, healthcare, GIS and engineering. I've worked across labs at MIT and Harvard, built multiple venture-backed startups, and deployed AI systems in enterprise healthcare. Having been a founder multiple times, I index on having skin in the game, high accountability and respecting people's time. Titles matter less than impact. Put simply, you're either building or selling.",
+    "location": {
+      "city": "San Francisco and Brisbane, Australia"
+    },
+    "profiles": [
+      {
+        "network": "GitHub",
+        "username": "bgriffen",
+        "url": "https://github.com/bgriffen"
+      },
+      {
+        "network": "LinkedIn",
+        "username": "brendangriffen",
+        "url": "https://www.linkedin.com/in/brendangriffen/"
+      },
+      {
+        "network": "Google Scholar",
+        "username": "ndwtPccAAAAJ",
+        "url": "https://scholar.google.com/citations?user=ndwtPccAAAAJ"
+      }
+    ]
+  },
+  "skills": [
+    {
+      "name": "AI & Machine Learning",
+      "keywords": [
+        "Agentic systems and LLM pipelines, with the evals and observability to run unsupervised",
+        "Speech, vision, and multi-modal models wired into real products, not demos",
+        "Computer vision at scientific throughput: microscopy, imaging, video at scale",
+        "Custom training and fine-tuning when off-the-shelf isn't sharp enough",
+        "Industrial-scale document processing with VLMs, NER+L, and RAG / GraphRAG systems"
+      ]
+    },
+    {
+      "name": "Biotech & Healthcare",
+      "keywords": [
+        "Multi-omic and clinical data unified into a single decision-grade view",
+        "Assay design and DOE modelling with cost as a first-class variable",
+        "High-dimensional analytics designed for the scientists running the experiments"
+      ]
+    },
+    {
+      "name": "Engineering & Computer Science",
+      "keywords": [
+        "Multi-cloud data platforms (AWS · GCP · Azure) for messy, multi-modal pipelines",
+        "Serverless ingestion across distributed sites, instruments, and sensors",
+        "OEM hardware integrations: liquid handlers, microfluidics, custom drivers"
+      ]
+    }
+  ],
+  "work": [
+    {
+      "name": "Magentus",
+      "position": "GM of AI & Engineering (Practice Management)",
+      "url": "https://www.magentus.com/",
+      "startDate": "2026",
+      "summary": "Building the software that runs specialist medical practices, from patient intake to AI scribes and billing.",
+      "highlights": [
+        "Leads AI transformation, managing engineering teams through direct and indirect reports",
+        "Increased the pace of delivery while reducing production incidents, without raising costs",
+        "Brought AI into the product, including a medical scribe"
+      ]
+    },
+    {
+      "name": "Magentus",
+      "position": "Head of AI",
+      "url": "https://www.magentus.com/",
+      "startDate": "2025",
+      "endDate": "2026"
+    },
+    {
+      "name": "Dynomics Inc.",
+      "position": "Chief Technology Officer and co-founder",
+      "url": "https://www.dynomics.com/",
+      "startDate": "2021",
+      "summary": "A startup focused on reversing heart failure. Building cardiac drug discovery platforms spanning functional assay, proteomic, genomic and biobank data."
+    },
+    {
+      "name": "Scaled Biolabs Inc.",
+      "position": "Chief Technology Officer and co-founder",
+      "startDate": "2017",
+      "endDate": "2020",
+      "summary": "Built microfluidic chips that find the best conditions for growing cells, testing thousands of conditions at once to accelerate drug discovery."
+    },
+    {
+      "name": "Massachusetts Institute of Technology",
+      "position": "Postdoctoral Scholar, Kavli Institute",
+      "startDate": "2013",
+      "endDate": "2017",
+      "summary": "Studied cosmology and galaxy formation. Led the Caterpillar Project and contributed to the Illustris Project at the Center for Astrophysics at Harvard University."
+    }
+  ],
+  "education": [
+    {
+      "institution": "University of Queensland",
+      "studyType": "PhD",
+      "area": "Computational Astrophysics",
+      "startDate": "2008",
+      "endDate": "2012"
+    },
+    {
+      "institution": "University of Queensland",
+      "studyType": "Bachelor of Science (Honours)",
+      "area": "Physics",
+      "startDate": "2003",
+      "endDate": "2007"
+    }
+  ],
+  "awards": [
+    {
+      "title": "Boost VC, Tribe 13",
+      "summary": "San Francisco accelerator"
+    },
+    {
+      "title": "IndieBio, Batch 4",
+      "summary": "San Francisco accelerator"
+    }
+  ]
+}

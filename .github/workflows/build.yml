@@ -1,0 +1,31 @@
+name: Build CV
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: build
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update citation counts
+        # Keep the last numbers and still build if the lookup fails
+        continue-on-error: true
+        run: python3 scripts/update-citations
+      - name: Build the README and PDF
+        run: python3 scripts/build
+      - name: Save changes
+        run: |
+          git add README.md cv.pdf data/citations.json
+          git diff --cached --quiet && exit 0
+          git -c user.name='gh-actions' -c user.email='gh-actions' commit -m "updating cv"
+          git push
