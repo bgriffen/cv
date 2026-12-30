@@ -83,14 +83,20 @@
       "position": "Chief Technology Officer and co-founder",
       "url": "https://www.dynomics.com/",
       "startDate": "2021",
-      "summary": "A startup focused on reversing heart failure. Building cardiac drug discovery platforms spanning functional assay, proteomic, genomic and biobank data."
+      "summary": "A startup focused on reversing heart failure. Building cardiac drug discovery platforms spanning functional assay, proteomic, genomic and biobank data. Part of Boost VC, Tribe 13.",
+      "links": {
+        "Boost VC, Tribe 13": "https://www.boost.vc/"
+      }
     },
     {
       "name": "Scaled Biolabs Inc.",
       "position": "Chief Technology Officer and co-founder",
       "startDate": "2017",
       "endDate": "2020",
-      "summary": "Built microfluidic chips that find the best conditions for growing cells, testing thousands of conditions at once to accelerate drug discovery."
+      "summary": "Built microfluidic chips that find the best conditions for growing cells, testing thousands of conditions at once to accelerate drug discovery. Part of IndieBio, Batch 4.",
+      "links": {
+        "IndieBio, Batch 4": "https://indiebio.co/"
+      }
     },
     {
       "name": "Massachusetts Institute of Technology",
@@ -118,16 +124,6 @@
       "area": "Physics",
       "startDate": "2003",
       "endDate": "2007"
-    }
-  ],
-  "awards": [
-    {
-      "title": "Boost VC, Tribe 13",
-      "summary": "San Francisco accelerator"
-    },
-    {
-      "title": "IndieBio, Batch 4",
-      "summary": "San Francisco accelerator"
     }
   ]
 }
