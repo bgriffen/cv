@@ -21,11 +21,13 @@ jobs:
         # Keep the last numbers and still build if the lookup fails
         continue-on-error: true
         run: python3 scripts/update-citations
-      - name: Build the README and PDF
+      - name: Install poppler for the README image
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+      - name: Build the README, PDF and image
         run: python3 scripts/build
       - name: Save changes
         run: |
-          git add README.md cv.pdf data/citations.json
+          git add README.md cv.pdf cv.png data/citations.json
           git diff --cached --quiet && exit 0
           git -c user.name='gh-actions' -c user.email='gh-actions' commit -m "updating cv"
           git push

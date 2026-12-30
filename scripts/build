@@ -1,20 +1,21 @@
 #!/usr/bin/env python3
-"""Build README.md and cv.pdf from resume.json and the papers in data/.
+"""Build cv.pdf, cv.png and README.md from resume.json and data/citations.json.
 
 The PDF is printed by Google Chrome. Set CHROME if it isn't found.
+The image of it shown in the README is made by pdftoppm (poppler).
 """
 
-import datetime
 import html
 import json
 import os
-import re
 import shutil
 import subprocess
 import tempfile
 from pathlib import Path
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent.parent
+REPO = "https://github.com/bgriffen/cv"
 CHROMES = (
     os.environ.get("CHROME"),
     "google-chrome",
@@ -32,89 +33,46 @@ def years(item):
     return start + " - " + (end if end == "present" else end[:4])
 
 
-def short_name(author):
-    last, _, first = author.partition(", ")
-    initials = [part[0] + "." for part in re.split(r"[\s-]+", first) if part]
-    return " ".join(initials[:1] + [last])
+def badge(label, message, color, url, logo=""):
+    part = lambda text: quote(text.replace("-", "--").replace("_", "__"), safe="")
+    image = f"https://img.shields.io/badge/{part(label)}-{part(message)}-{color}?style=flat-square"
+    if logo:
+        image += f"&logo={logo}&logoColor=white"
+    return f'<a href="{html.escape(url)}"><img src="{html.escape(image)}" alt="{html.escape(label + ": " + message)}"></a>'
 
 
-def authors(paper):
-    """Short author list that always includes Griffen, who is marked with **."""
-    names = [short_name(a) for a in paper["authors"]]
-    me = next(i for i, a in enumerate(paper["authors"]) if a.startswith("Griffen"))
-    names[me] = "**" + names[me] + "**"
-    if len(names) <= 5:
-        return ", ".join(names)
-    if me < 4:
-        return ", ".join(names[:4]) + ", et al."
-    tail = ", et al." if me < len(names) - 1 else ""
-    return ", ".join(names[:3]) + ", ... " + names[me] + tail
-
-
-def load_papers(stats):
-    cited = {work["doi"]: work["citations"] for work in stats["works"]}
-    papers = [
-        paper
-        for name in ("data/pubs.json", "data/other_pubs.json")
-        for paper in load(name)
-        if paper["doctype"] == "article"
-    ]
-    papers.sort(key=lambda p: p["pubdate"], reverse=True)
-    result = []
-    for paper in papers:
-        place = ", ".join(str(x) for x in (paper["volume"], paper["page"]) if x)
-        count = cited.get(paper["doi"].lower(), 0)
-        result.append({
-            "authors": authors(paper),
-            "year": str(paper["year"]),
-            "title": paper["title"],
-            "url": "https://doi.org/" + paper["doi"],
-            "journal": paper["pub"] + (" " + place if place else ""),
-            "cited": f"{count:,} citation" + ("" if count == 1 else "s") if count else "",
-        })
-    return result
-
-
-def stats_line(stats):
-    day = datetime.date.fromisoformat(stats["updated"])
-    return (
-        f"{stats['papers']} papers, {stats['citations']:,} citations, "
-        f"h-index {stats['h_index']} ({stats['source']}, {day.day} {day:%B %Y})"
-    )
-
-
-def readme(resume, papers, stats):
+def readme(resume, stats):
+    e = html.escape
     me = resume["basics"]
-    links = [f"[{me['email']}](mailto:{me['email']})", f"[brendangriffen.com]({me['url']})"]
-    links += [f"[{p['network']}]({p['url']})" for p in me["profiles"]]
-    out = [
-        f"# {me['name']}", "", me["label"] + "<br>Based across " + me["location"]["city"], "", " · ".join(links), "",
-        "**[Download the PDF](https://github.com/bgriffen/cv/raw/main/cv.pdf)**", "",
-        "## About", "", me["summary"], "", "## Expertise", "",
+    profiles = {p["network"]: p["url"] for p in me["profiles"]}
+    contact = [
+        badge("CV", "download PDF", "d1242f", REPO + "/raw/main/cv.pdf"),
+        badge("website", "brendangriffen.com", "1f6feb", me["url"], "googlechrome"),
+        badge("email", me["email"], "1f6feb", "mailto:" + me["email"], "maildotru"),
+        badge("LinkedIn", "brendangriffen", "1f6feb", profiles["LinkedIn"]),
     ]
-    for skill in resume["skills"]:
-        out += [f"**{skill['name']}**", ""] + [f"- {k}" for k in skill["keywords"]] + [""]
-    out += ["## Experience", ""]
-    for job in resume["work"]:
-        name = f"[{job['name']}]({job['url']})" if job.get("url") else job["name"]
-        line = f"- **{job['position']}**, {name}, {years(job)}"
-        out.append(line + (f"<br>{job['summary']}" if job.get("summary") else ""))
-        out += [f"  - {h}" for h in job.get("highlights", [])]
-    out += ["", "## Education", ""]
-    for item in resume["education"]:
-        out.append(f"- **{item['studyType']}**, {item['area']}, {item['institution']}, {years(item)}")
-    out += [f"- **{item['title']}**, {item['summary']}" for item in resume["awards"]]
-    out += ["", "## Papers", "", stats_line(stats), ""]
-    for i, p in enumerate(papers, 1):
-        cited = f" ({p['cited']})" if p["cited"] else ""
-        out.append(f"{i}. {p['authors']}, {p['year']}, [{p['title']}]({p['url']}), {p['journal']}{cited}")
-    out += [
-        "", "---", "",
-        "Built by `scripts/build` from `resume.json` ([JSON Resume](https://jsonresume.org)) and the papers in `data/`. "
-        "Edit those, not this file. GitHub rebuilds the README and PDF after each change, and every Monday with new citation counts.",
-        "",
+    scholar = profiles["Google Scholar"]
+    facts = [
+        badge("papers", str(stats["papers"]), "2da44e", scholar, "googlescholar"),
+        badge("citations", f"{stats['citations']:,}", "2da44e", scholar, "googlescholar"),
+        badge("h-index", str(stats["h_index"]), "2da44e", scholar, "googlescholar"),
+        f'<a href="{REPO}/actions/workflows/build.yml"><img src="{REPO}/actions/workflows/build.yml/badge.svg" alt="Build status"></a>',
     ]
-    return "\n".join(out)
+    return f"""<div align="center">
+
+<p>
+{chr(10).join(contact)}
+</p>
+<p>
+{chr(10).join(facts)}
+</p>
+
+<a href="cv.pdf"><img src="cv.png" width="850" alt="CV of {e(me["name"])}. The PDF has the same content as selectable text."></a>
+
+<sub>Built from <a href="resume.json">resume.json</a> (<a href="https://jsonresume.org">JSON Resume</a>) by <a href="scripts/build">scripts/build</a>. Edit resume.json, not this file.<br>Citation numbers come from {e(stats["source"])} and update every Monday. Licensed under <a href="LICENSE">CC BY 4.0</a>.</sub>
+
+</div>
+"""
 
 
 def page(resume, stats):
@@ -178,11 +136,20 @@ def print_pdf(markup, output):
             source.unlink()
 
 
+def draw_png(pdf, output):
+    if not shutil.which("pdftoppm"):
+        raise SystemExit("pdftoppm not found. Install poppler.")
+    subprocess.run(
+        ["pdftoppm", "-png", "-r", "200", "-singlefile", str(pdf), str(output.with_suffix(""))],
+        check=True, timeout=50,
+    )
+
+
 def main():
     resume, stats = load("resume.json"), load("data/citations.json")
-    papers = load_papers(stats)
-    (ROOT / "README.md").write_text(readme(resume, papers, stats))
+    (ROOT / "README.md").write_text(readme(resume, stats))
     print_pdf(page(resume, stats), ROOT / "cv.pdf")
+    draw_png(ROOT / "cv.pdf", ROOT / "cv.png")
 
 
 if __name__ == "__main__":
