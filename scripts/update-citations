@@ -1,0 +1,88 @@
+#!/usr/bin/env python3
+"""Save citation stats for the papers in data/ to data/citations.json.
+
+Counts come from OpenAlex, looked up by DOI. If anything is missing the
+script stops without touching the existing file.
+"""
+
+import datetime
+import json
+import sys
+import urllib.parse
+import urllib.request
+
+SOURCES = ("data/pubs.json", "data/other_pubs.json")
+OUTPUT = "data/citations.json"
+API = "https://api.openalex.org/works"
+
+
+def load_papers():
+    papers = {}
+    for path in SOURCES:
+        with open(path) as f:
+            for paper in json.load(f):
+                if paper["doctype"] == "article" and paper["doi"]:
+                    papers[paper["doi"].lower()] = paper
+    return papers
+
+
+def fetch(dois):
+    works = {}
+    for i in range(0, len(dois), 50):
+        query = urllib.parse.urlencode({
+            "filter": "doi:" + "|".join(dois[i:i + 50]),
+            "select": "doi,cited_by_count,counts_by_year",
+            "per-page": 100,
+        })
+        request = urllib.request.Request(
+            API + "?" + query, headers={"User-Agent": "citation-stats"}
+        )
+        with urllib.request.urlopen(request, timeout=30) as response:
+            for work in json.load(response)["results"]:
+                doi = work["doi"].lower().replace("https://doi.org/", "")
+                best = works.get(doi)
+                if not best or work["cited_by_count"] > best["cited_by_count"]:
+                    works[doi] = work
+    return works
+
+
+def main():
+    papers = load_papers()
+    works = fetch(list(papers))
+    missing = [doi for doi in papers if doi not in works]
+    if missing:
+        sys.exit("Not found in OpenAlex: " + ", ".join(missing))
+
+    today = datetime.datetime.now(datetime.timezone.utc).date()
+    counts = sorted((works[d]["cited_by_count"] for d in papers), reverse=True)
+    years = {}
+    for doi in papers:
+        for row in works[doi]["counts_by_year"]:
+            years[row["year"]] = years.get(row["year"], 0) + row["cited_by_count"]
+
+    stats = {
+        "updated": today.isoformat(),
+        "source": "OpenAlex",
+        "papers": len(papers),
+        "citations": sum(counts),
+        "h_index": sum(n > i for i, n in enumerate(counts)),
+        "by_year": [
+            {"year": y, "citations": years.get(y, 0)}
+            for y in range(min(years), today.year + 1)
+        ],
+        "works": [
+            {
+                "doi": doi,
+                "title": papers[doi]["title"],
+                "citations": works[doi]["cited_by_count"],
+            }
+            for doi in sorted(papers, key=lambda d: -works[d]["cited_by_count"])
+        ],
+    }
+    with open(OUTPUT, "w") as f:
+        json.dump(stats, f, indent=2)
+        f.write("\n")
+
+
+if __name__ == "__main__":
+    main()

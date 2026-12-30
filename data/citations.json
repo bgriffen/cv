@@ -1,0 +1,156 @@
+{
+  "updated": "2026-12-30",
+  "source": "OpenAlex",
+  "papers": 17,
+  "citations": 2080,
+  "h_index": 14,
+  "by_year": [
+    {
+      "year": 2012,
+      "citations": 4
+    },
+    {
+      "year": 2013,
+      "citations": 7
+    },
+    {
+      "year": 2014,
+      "citations": 12
+    },
+    {
+      "year": 2015,
+      "citations": 35
+    },
+    {
+      "year": 2016,
+      "citations": 97
+    },
+    {
+      "year": 2017,
+      "citations": 146
+    },
+    {
+      "year": 2018,
+      "citations": 164
+    },
+    {
+      "year": 2019,
+      "citations": 205
+    },
+    {
+      "year": 2020,
+      "citations": 171
+    },
+    {
+      "year": 2021,
+      "citations": 183
+    },
+    {
+      "year": 2022,
+      "citations": 199
+    },
+    {
+      "year": 2023,
+      "citations": 194
+    },
+    {
+      "year": 2024,
+      "citations": 207
+    },
+    {
+      "year": 2025,
+      "citations": 191
+    },
+    {
+      "year": 2026,
+      "citations": 259
+    }
+  ],
+  "works": [
+    {
+      "doi": "10.1016/j.ascom.2015.09.003",
+      "title": "The illustris simulation: Public data release",
+      "citations": 684
+    },
+    {
+      "doi": "10.1093/mnras/stx305",
+      "title": "The role of mergers and halo spin in shaping galaxy morphology",
+      "citations": 229
+    },
+    {
+      "doi": "10.1016/j.cell.2021.03.026",
+      "title": "BET inhibition blocks inflammation-induced cardiac dysfunction and SARS-CoV-2 infection",
+      "citations": 228
+    },
+    {
+      "doi": "10.3847/0004-637x/818/1/10",
+      "title": "The Caterpillar Project: A Large Suite of Milky Way Sized Halos",
+      "citations": 174
+    },
+    {
+      "doi": "10.1093/mnras/sty1176",
+      "title": "Descendants of the first stars: the distinct chemical signature of second-generation stars",
+      "citations": 142
+    },
+    {
+      "doi": "10.1093/mnras/stu1705",
+      "title": "Contribution of stripped nuclear clusters to globular cluster and ultracompact dwarf galaxy populations",
+      "citations": 121
+    },
+    {
+      "doi": "10.1093/mnras/stv1986",
+      "title": "An analysis of the evolving comoving number density of galaxies in hydrodynamical simulations",
+      "citations": 97
+    },
+    {
+      "doi": "10.1093/mnras/stx2729",
+      "title": "Predicting the locations of possible long-lived low-mass first stars: importance of satellite dwarf galaxies",
+      "citations": 88
+    },
+    {
+      "doi": "10.1093/mnras/stx1900",
+      "title": "An observer's guide to the (Local Group) dwarf galaxies: predictions for their own dwarf satellite populations",
+      "citations": 80
+    },
+    {
+      "doi": "10.1093/mnras/stx2749",
+      "title": "Tracing the first stars and galaxies of the Milky Way",
+      "citations": 77
+    },
+    {
+      "doi": "10.1093/mnras/stw498",
+      "title": "Constraining ultracompact dwarf galaxy formation with galaxy clusters in the local universe",
+      "citations": 51
+    },
+    {
+      "doi": "10.1111/j.1365-2966.2010.16458.x",
+      "title": "Globular cluster formation within the Aquarius simulation",
+      "citations": 46
+    },
+    {
+      "doi": "10.1088/0004-637x/786/1/50",
+      "title": "The Effects of Varying Cosmological Parameters on Halo Substructure",
+      "citations": 33
+    },
+    {
+      "doi": "10.1093/mnras/stt382",
+      "title": "The inhomogeneous reionization of the local intergalactic medium by metal-poor globular clusters",
+      "citations": 15
+    },
+    {
+      "doi": "10.4249/scholarpedia.4473",
+      "title": "Cosmological constant",
+      "citations": 10
+    },
+    {
+      "doi": "10.1016/j.stem.2026.07.004",
+      "title": "Cardiopedia-Ligand: A ligand-receptor perturbation atlas of human cardiac organoid function and transcriptional state",
+      "citations": 4
+    },
+    {
+      "doi": "10.1038/s44161-026-00843-1",
+      "title": "Alpha protein kinase 3 gene therapy restores heart function in mouse and human models of cardiomyopathy",
+      "citations": 1
+    }
+  ]
+}
